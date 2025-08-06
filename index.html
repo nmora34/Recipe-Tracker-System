@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recipe Organization System Setup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            color: #2d3748;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: #f7fafc;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        h2 {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+        
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .sheet-structure {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .columns-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .column-item {
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 8px;
+            font-weight: 500;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        
+        .column-item:hover {
+            transform: translateY(-2px);
+        }
+        
+        .formula-box {
+            background: #2d3748;
+            color: #48bb78;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+        
+        .tip {
+            background: #fef5e7;
+            border-left: 4px solid #f39c12;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .process-steps {
+            counter-reset: step-counter;
+            margin-top: 20px;
+        }
+        
+        .step {
+            position: relative;
+            padding-left: 50px;
+            margin-bottom: 20px;
+            counter-increment: step-counter;
+        }
+        
+        .step::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .macro-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+        
+        .tag {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        .protein { background: #fed7d7; color: #c53030; }
+        .carb { background: #feebc8; color: #c05621; }
+        .fat { background: #fef5e7; color: #d68910; }
+        .veg { background: #c6f6d5; color: #22543d; }
+        .extra { background: #e2e8f0; color: #4a5568; }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🥗 High-Protein Recipe Tracker System</h1>
+        <p class="subtitle">Complete Google Sheets Template Structure for Macro-Friendly Meal Planning</p>
+        
+        <div class="section">
+            <h2>📊 Google Sheets Structure</h2>
+            
+            <div class="sheet-structure">
+                <h3>Sheet 1: Recipe Database</h3>
+                <p>Main repository for all your recipes with detailed tracking</p>
+                <div class="columns-grid">
+                    <div class="column-item">Recipe Name</div>
+                    <div class="column-item">Source URL</div>
+                    <div class="column-item">Priority (1-5)</div>
+                    <div class="column-item">Servings</div>
+                    <div class="column-item">Total Calories</div>
+                    <div class="column-item">Protein (g)</div>
+                    <div class="column-item">Carbs (g)</div>
+                    <div class="column-item">Fat (g)</div>
+                    <div class="column-item">Cost/Serving</div>
+                    <div class="column-item">Prep Time</div>
+                    <div class="column-item">Cook Time</div>
+                    <div class="column-item">Tags</div>
+                </div>
+            </div>
+            
+            <div class="sheet-structure">
+                <h3>Sheet 2: Ingredient Master List</h3>
+                <p>Consolidated ingredient database with macro categorization</p>
+                <div class="columns-grid">
+                    <div class="column-item">Ingredient Name</div>
+                    <div class="column-item">Macro Category</div>
+                    <div class="column-item">Unit Price</div>
+                    <div class="column-item">Package Size</div>
+                    <div class="column-item">Price/100g</div>
+                    <div class="column-item">Protein/100g</div>
+                    <div class="column-item">Store/Brand</div>
+                    <div class="column-item">Substitute Options</div>
+                </div>
+                
+                <div class="tip">
+                    <strong>💡 Pro Tip:</strong> Use data validation for Macro Category column with dropdown: Protein, Carb, Fat, Veg, Extra
+                </div>
+            </div>
+            
+            <div class="sheet-structure">
+                <h3>Sheet 3: Recipe Ingredients</h3>
+                <p>Detailed ingredient breakdown for each recipe</p>
+                <div class="columns-grid">
+                    <div class="column-item">Recipe Name</div>
+                    <div class="column-item">Ingredient</div>
+                    <div class="column-item">Quantity</div>
+                    <div class="column-item">Unit</div>
+                    <div class="column-item">Macro Category</div>
+                    <div class="column-item">Cost</div>
+                    <div class="column-item">Calories</div>
+                    <div class="column-item">Protein (g)</div>
+                </div>
+            </div>
+            
+            <div class="sheet-structure">
+                <h3>Sheet 4: Weekly Meal Plan</h3>
+                <p>Plan your week and auto-generate shopping list</p>
+                <div class="columns-grid">
+                    <div class="column-item">Day</div>
+                    <div class="column-item">Meal Type</div>
+                    <div class="column-item">Recipe</div>
+                    <div class="column-item">Servings Needed</div>
+                    <div class="column-item">Total Protein</div>
+                    <div class="column-item">Total Cost</div>
+                    <div class="column-item">Prep Notes</div>
+                </div>
+            </div>
+            
+            <div class="sheet-structure">
+                <h3>Sheet 5: Shopping List Generator</h3>
+                <p>Auto-consolidated grocery list from meal plan</p>
+                <div class="columns-grid">
+                    <div class="column-item">Ingredient</div>
+                    <div class="column-item">Total Quantity</div>
+                    <div class="column-item">Macro Category</div>
+                    <div class="column-item">Estimated Cost</div>
+                    <div class="column-item">Store Section</div>
+                    <div class="column-item">Priority</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>🏷️ Macro Category System</h2>
+            <div class="macro-tags">
+                <span class="tag protein">PROTEIN - Meats, Fish, Eggs, Protein Powder</span>
+                <span class="tag carb">CARB - Rice, Pasta, Bread, Oats</span>
+                <span class="tag fat">FAT - Oils, Nuts, Avocado, Cheese</span>
+                <span class="tag veg">VEG - All Vegetables & Fruits</span>
+                <span class="tag extra">EXTRA - Spices, Condiments, Seasonings</span>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>📝 Key Formulas to Include</h2>
+            
+            <h3>Cost per Serving</h3>
+            <div class="formula-box">=SUMIF('Recipe Ingredients'!A:A, A2, 'Recipe Ingredients'!F:F) / B2</div>
+            
+            <h3>Weekly Protein Total</h3>
+            <div class="formula-box">=SUMPRODUCT(('Weekly Meal Plan'!C:C=A2)*('Weekly Meal Plan'!E:E))</div>
+            
+            <h3>Cost per Gram Protein</h3>
+            <div class="formula-box">=I2 / F2</div>
+            
+            <h3>Shopping List Aggregation</h3>
+            <div class="formula-box">=SUMIF('Recipe Ingredients'!B:B, A2, 'Recipe Ingredients'!C:C)</div>
+            
+            <h3>Smart Substitute Finder</h3>
+            <div class="formula-box">=FILTER('Ingredient Master'!A:A, ('Ingredient Master'!B:B=B2)*('Ingredient Master'!E:E<=E2*1.2))</div>
+        </div>
+        
+        <div class="section">
+            <h2>🚀 Streamlined Data Entry Process</h2>
+            <div class="process-steps">
+                <div class="step">
+                    <strong>Watch Recipe Video</strong>
+                    <p>Open recipe video and have the Google Sheet ready in another tab</p>
+                </div>
+                <div class="step">
+                    <strong>Quick Recipe Entry</strong>
+                    <p>Add recipe name, URL, and assign priority (1-5 based on how often you'll make it)</p>
+                </div>
+                <div class="step">
+                    <strong>Ingredient Extraction</strong>
+                    <p>Pause at ingredient list, enter each item with quantity in Recipe Ingredients sheet</p>
+                </div>
+                <div class="step">
+                    <strong>Auto-Categorization</strong>
+                    <p>Use VLOOKUP to auto-assign macro categories from your master list</p>
+                </div>
+                <div class="step">
+                    <strong>Nutrition Lookup</strong>
+                    <p>Use MyFitnessPal or Cronometer for quick macro lookups if not provided</p>
+                </div>
+                <div class="step">
+                    <strong>Price Estimation</strong>
+                    <p>Reference your local grocery store app/website for current pricing</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>💰 Budget Optimization Features</h2>
+            <ul style="line-height: 1.8; color: #4a5568;">
+                <li><strong>Bulk Buy Tracker:</strong> Highlight ingredients that appear in 3+ recipes</li>
+                <li><strong>Seasonal Pricing:</strong> Add a column for seasonal availability</li>
+                <li><strong>Store Comparison:</strong> Track prices across 2-3 stores you shop at</li>
+                <li><strong>Protein Efficiency Score:</strong> Rank recipes by protein-per-dollar ratio</li>
+                <li><strong>Batch Cook Indicator:</strong> Flag recipes that freeze/store well</li>
+                <li><strong>Substitute Alert:</strong> Conditional formatting for expensive ingredients</li>
+            </ul>
+        </div>
+        
+        <div class="section">
+            <h2>🎯 Quick Start Actions</h2>
+            <div class="tip">
+                <strong>To get started immediately:</strong>
+                <ol style="margin-top: 10px; margin-left: 20px;">
+                    <li>Create a new Google Sheet with the 5 tabs described above</li>
+                    <li>Set up the column headers as shown</li>
+                    <li>Start with 3-5 of your favorite recipes to test the system</li>
+                    <li>Build your ingredient master list as you go</li>
+                    <li>Share 2-3 recipe links with me, and I'll help you extract and format the data!</li>
+                </ol>
+            </div>
+        </div>
+        
+        <button onclick="alert('Copy this structure to your Google Sheets and start organizing!')">
+            📋 Ready to Start Organizing!
+        </button>
+    </div>
+</body>
+</html>
